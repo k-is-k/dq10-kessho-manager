@@ -143,6 +143,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------
+  // READMEモーダル
+  // --------------------------------------------------
+  document.getElementById('btnOpenReadme').addEventListener('click', async () => {
+    try {
+      const res = await fetch('readme.md');
+      if (!res.ok) throw new Error('READMEの読み込みに失敗しました');
+      const text = await res.text();
+      document.getElementById('readmeContent').innerHTML = marked.parse(text);
+      document.getElementById('readmeModal').classList.add('open');
+    } catch (err) {
+      console.error(err);
+      showToast('READMEの読み込みに失敗しました', true);
+    }
+  });
+
+  document.getElementById('btnCloseReadme').addEventListener('click', () => {
+    document.getElementById('readmeModal').classList.remove('open');
+  });
+
+  document.getElementById('readmeModal').addEventListener('click', e => {
+    if (e.target === document.getElementById('readmeModal')) {
+      document.getElementById('readmeModal').classList.remove('open');
+    }
+  });
+
+  // --------------------------------------------------
   // 設定モーダル：保存
   // --------------------------------------------------
   document.getElementById('btnSaveSettings').addEventListener('click', () => {

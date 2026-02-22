@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 
 <body>
@@ -46,9 +47,26 @@
         <input type="password" id="geminiApiKey" placeholder="AI解析を利用する場合に入力" />
         <p class="hint">画像からの自動入力機能（AI解析）に必要です。キーはブラウザにのみ保存されます。</p>
       </div>
+      <div class="form-group" style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px;">
+        <button type="button" class="btn-secondary" id="btnOpenReadme" style="width: 100%;">📖 使い方（README）を見る</button>
+      </div>
       <div class="modal-actions">
         <button class="btn-secondary" id="btnCancelSettings">キャンセル</button>
         <button class="btn-primary" id="btnSaveSettings">💾 保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- READMEモーダル -->
+  <div class="modal-overlay" id="readmeModal">
+    <div class="modal-box readme-box">
+      <h2 class="modal-title">📖 GEMINI APIキーの取得方法
+      </h2>
+      <div class="markdown-body" id="readmeContent">
+        <!-- JSでMarkdownを変換して流し込む -->
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnCloseReadme">閉じる</button>
       </div>
     </div>
   </div>
