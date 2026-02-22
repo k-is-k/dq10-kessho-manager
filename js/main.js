@@ -174,7 +174,10 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       // 画面キャプチャの開始
       const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: { cursor: "always" },
+        video: {
+          cursor: "always",
+          displaySurface: "window"
+        },
         audio: false
       });
 
