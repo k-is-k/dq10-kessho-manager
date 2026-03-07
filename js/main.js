@@ -21,7 +21,22 @@ function updateAIBtnStatus() {
   }
 }
 
+async function requestPersistentStorage() {
+  if (!navigator.storage?.persist) return;
+
+  try {
+    const isPersisted = await navigator.storage.persisted();
+    if (isPersisted) return;
+
+    await navigator.storage.persist();
+  } catch (err) {
+    console.warn('Persistent storage request failed:', err);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  requestPersistentStorage();
+
   // データと設定を読み込む
   loadData();
   loadSettings();
